@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Academi by Alexking | Learn AI. Earn Smarter.</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- RESET & BASIC SETUP --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* BRAND COLORS */
+            --primary-purple: #8A2BE2;
+            --dark-purple: #4B0082;
+            --neon-accent: #bf55ec;
+            --black: #0a0a0a;
+            --dark-grey: #121212;
+            --light-grey: #f4f4f4;
+            --white: #ffffff;
+            --text-grey: #cccccc;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--primary-purple), var(--dark-purple));
+            color: var(--white);
+            font-weight: 700;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(138, 43, 226, 0.8);
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .highlight-text {
+            color: var(--primary-purple);
+        }
+
+        /* --- HEADER / NAVIGATION --- */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--dark-purple);
+            padding: 20px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            white-space: nowrap; /* Prevents logo breaking */
+        }
+
+        .logo span {
+            color: var(--primary-purple);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-purple);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #1a0b2e 0%, var(--black) 70%);
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-grey);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- STORY / ABOUT SECTION --- */
+        .story-section {
+            background-color: var(--dark-grey);
+            border-left: 5px solid var(--primary-purple);
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .story-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .story-text p {
+            margin-bottom: 20px;
+            color: var(--text-grey);
+        }
+
+        /* --- FIX FOR STORY IMAGE --- */
+        .story-image {
+            background-color: #1e1e1e;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--dark-purple);
+            position: relative;
+            overflow: hidden; 
+            border-radius: 10px; 
+        }
+
+        /* Makes the image responsive */
+        .story-image img {
+            width: 100%; 
+            max-height: 450px; 
+            object-fit: cover; 
+            display: block;
+        }
+        
+        .img-placeholder {
+            border: 2px dashed var(--text-grey);
+            padding: 20px;
+            color: var(--text-grey);
+            font-family: monospace;
+        }
+
+        /* --- CURRICULUM / FEATURES --- */
+        .features-section {
+            background-color: var(--black);
+        }
+
+        .features-header {
+            margin-bottom: 60px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #111;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #222;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary-purple);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary-purple);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .feature-card p {
+            color: var(--text-grey);
+            font-size: 0.95rem;
+            flex-grow: 1; 
+        }
+        
+        .feature-sublist {
+            margin-top: 10px;
+            padding-left: 5px;
+        }
+        
+        .feature-sublist li {
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-bottom: 6px;
+            border-left: 2px solid var(--primary-purple);
+            padding-left: 10px;
+        }
+
+        /* --- TESTIMONIALS (UPDATED FOR PROFILE PICS) --- */
+        .testimonials-section {
+            background-color: var(--dark-grey);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--black);
+            padding: 30px;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        /* FIX: Ensure profile pics fit perfectly */
+        .testimonial-img-space {
+            width: 60px;
+            height: 60px;
+            background-color: #333;
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            font-size: 0.7rem;
+            color: #777;
+            text-align: center;
+            border: 1px dashed #555;
+            
+            /* KEY FIX: Crop images to circle */
+            overflow: hidden; 
+            flex-shrink: 0; /* Prevents it from getting squashed */
+        }
+
+        /* KEY FIX: Scale image to cover the circle */
+        .testimonial-img-space img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .client-info h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .client-info span {
+            font-size: 0.8rem;
+            color: var(--primary-purple);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-grey);
+        }
+
+        /* --- PRICING / CTA --- */
+        .pricing-section {
+            background: linear-gradient(180deg, var(--black) 0%, #1a052e 100%);
+            text-align: center;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.05);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 50px;
+            border-radius: 15px;
+            border: 2px solid var(--primary-purple);
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.2);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--white);
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Style for the old Price (Strikethrough) */
+        .old-price {
+            font-size: 1.5rem;
+            text-decoration: line-through;
+            color: #777;
+            font-weight: 400;
+        }
+
+        .discount-badge {
+            font-size: 1rem;
+            color: var(--neon-accent);
+            background: rgba(191, 85, 236, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            border: 1px solid var(--neon-accent);
+        }
+
+        .benefits-list {
+            text-align: left;
+            margin: 30px 0;
+            padding-left: 20px;
+        }
+
+        .benefits-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .benefits-list li i {
+            color: var(--primary-purple);
+            margin-right: 15px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #000;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+
+        .footer-links a {
+            margin: 0 15px;
+            color: var(--text-grey);
+            font-size: 0.9rem;
+        }
+
+        .copyright {
+            margin-top: 20px;
+            color: #555;
+            font-size: 0.8rem;
+        }
+
+        /* --- RESPONSIVE / MOBILE FIXES --- */
+        @media (max-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr); 
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 25px; 
+            }
+
+            .logo {
+                font-size: 1.2rem; 
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .story-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr; 
+            }
+
+            .nav-links {
+                display: none; 
+            }
+            
+            .pricing-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">AI Academi<span>.</span></div>
+                <div class="nav-links">
+                    <a href="#about">About</a>
+                    <a href="#curriculum">Curriculum</a>
+                    <a href="#testimonials">Stories</a>
+                    <a href="#join" style="color: var(--primary-purple); font-weight: bold;">Join Now</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Learn AI. <br><span class="highlight-text">Earn Smarter.</span></h1>
+            <p>Mastering AI is easier when you don't do it alone. Inside the Alexking Academy, we teach you everything you need to know about AI and exactly how to earn using it. Learn, connect, and earn with us.</p>
+            <a href="#join" class="btn">Get Access Now</a>
+        </div>
+    </section>
+
+    <!-- STORY / ABOUT SECTION -->
+    <section id="about" class="section-padding story-section">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-text">
+                    <h2>Stop Watching. <span class="highlight-text">Start Creating.</span></h2>
+                    <p>Everyone is talking about AI, but only a few are actually making money with it. I built <strong>AI Academi</strong> for Business Owners and Creators who are tired of being left behind.</p>
+                    <p>We don't just teach you 'theory.' We show you how to create professional graphics, generate studio-quality product photos, and produce high-converting advert videos for brands. Whether you need to cut costs for your business or sell these services to clients, we turn these skills into cash.</p>
+                    <p>This isn't just a course. It's your complete business toolkit.</p>
+                </div>
+                <div class="story-image">
+                    <!-- IMAGE PLACEHOLDER: Ensure you have your logo image in the images folder -->
+                    <img src="images/ai-academi-logo.png" alt="Ai Academi Logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CURRICULUM SECTION -->
+    <section id="curriculum" class="section-padding features-section">
+        <div class="container">
+            <div class="text-center features-header">
+                <h2>What You Get Inside</h2>
+                <p>Everything you need to go from Beginner to Pro.</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card">
+                    <i class="fas fa-fire feature-icon"></i> 
+                    <h3>Daily High-Quality Prompts</h3>
+                    <p>Get copy-paste prompts every day for generating top-tier images and videos. Never run out of inspiration.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card">
+                    <i class="fas fa-briefcase feature-icon"></i> 
+                    <h3>Complete Business Asset Training</h3>
+                    <p>We teach you how to generate professional assets including:</p>
+                    <ul class="feature-sublist">
+                        <li>Graphics: Flyers & Posters</li>
+                        <li>Photography: Studio Product Shots</li>
+                        <li>Marketing: Authentic UGC & AI Video Ads</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card">
+                    <i class="fas fa-unlock feature-icon"></i> 
+                    <h3>Free Access to Premium Tools</h3>
+                    <p>Learn how to get free access to top tools like Nano Banana, Veo 3, ChatGPT 5, and more.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card">
+                    <i class="fas fa-users feature-icon"></i> 
+                    <h3>The Creators Support Group</h3>
+                    <p>A private community to drop your content, get feedback, and grow together.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-card">
+                    <i class="fas fa-hand-holding-dollar feature-icon"></i> 
+                    <h3>Earn While You Learn</h3>
+                    <p>Get Daily Rewards for using AI tools and completing challenges.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="feature-card">
+                    <i class="fas fa-newspaper feature-icon"></i> 
+                    <h3>AI News & Updates</h3>
+                    <p>Stay ahead of the curve with the latest industry updates delivered to you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials" class="section-padding testimonials-section">
+        <div class="container">
+            <div class="text-center features-header">
+                <h2>Success Stories</h2>
+            </div>
+            
+            <div class="testimonial-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-img-space"><img src="images/Gemini_Generated_Image_8y4l9x8y4l9x8y4l.png" alt=""></div>
+                        <div class="client-info">
+                            <h4>Ebere O.</h4>
+                            <span>Business Owner</span>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"I was skeptical that AI could look professional, but the product photos and UGC I learned to make here look better than what I paid pros for. The daily prompts and free tool access have saved my business a fortune."</p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <!-- Ensure this image path is correct on your computer -->
+                        <div class="testimonial-img-space"><img src="images/Gemini_Generated_Image_q233o2q233o2q233.png" alt="David E."></div>
+                        <div class="client-info">
+                            <h4>David E.</h4>
+                            <span>Freelancer</span>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">I added AI product photography and UGC to my freelance services and landed three high-paying clients in my first month. Alex’s breakdown of tools like Veo 3 gave me a massive edge over other designers.</p>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-img-space"><img src="images/Gemini_Generated_Image_i6idxii6idxii6id.png" alt=""></div>
+                        <div class="client-info">
+                            <h4>Ester E.</h4>
+                            <span>Business Owner</span>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"The support group is the best part. Genuine people helping each other grow. No gatekeeping here."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING / JOIN SECTION -->
+    <section id="join" class="section-padding pricing-section">
+        <div class="container">
+            <div class="pricing-card">
+                <h2>Join AI Academi Today</h2>
+                <p>One time payment. Lifetime access. No hidden fees.</p>
+                
+                <div class="price">
+                    <span class="old-price">N20,000</span>
+                    N10,000
+                    <span class="discount-badge">50% Christmas Discount</span>
+                </div>
+
+                <ul class="benefits-list">
+                    <li><i class="fas fa-check"></i> Full Access to All Tutorials</li>
+                    <li><i class="fas fa-check"></i> Secret Telegram Community Invite</li>
+                    <li><i class="fas fa-check"></i> Free Premium Tools (Capcut, etc)</li>
+                    <li><i class="fas fa-check"></i> 24/7 Support Group</li>
+                </ul>
+
+                <button onclick="payWithPaystack()" class="btn" style="width: 100%;">Secure My Spot</button>
+                <p style="margin-top: 15px; font-size: 0.8rem; color: #777;"><i class="fas fa-lock"></i> Secured by Paystack</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Support</a>
+            </div>
+            <p class="copyright">&copy; 2024 AI Academi by Alexking. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT & PAYSTACK SCRIPT -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+
+    <script>
+    function payWithPaystack() {
+        
+        // YOUR TEST PUBLIC KEY
+        const publicKey = "pk_test_e3800fee6a123a5ab3bb8a50743140a56fabb022"; 
+
+        let handler = PaystackPop.setup({
+            key: publicKey, 
+            email: "user@example.com", // In a real app, you get this from a form input
+            amount: 10000 * 100, // 10,000 Naira (Discounted Price)
+            currency: "NGN",
+            ref: '' + Math.floor((Math.random() * 1000000000) + 1), 
+
+            onClose: function(){
+                alert('Transaction was not completed, window closed.');
+            },
+
+            callback: function(response){
+                // THIS RUNS ONLY IF PAYMENT IS SUCCESSFUL
+                alert('Payment Complete! Reference: ' + response.reference);
+                
+                // REDIRECT TO TELEGRAM
+                window.location.href = "https://t.me/+Lh_azxDX4EE3YjI8";
+            }
+        });
+
+        handler.openIframe();
+    }
+    </script>
+</body>
+</html>
